@@ -1,0 +1,104 @@
+- board is:     board_dictionary =
+| 1 | 2 | 3 |   {'1':'1', '2':'2', '3':'3',
+| 4 | 5 | 6 |    '4':'4', '5':'5', '6':'6',
+| 7 | 8 | 9 |    '7':'7', '8':'8', '9':'9'}
+
+- winning conditions are:
+win_list=
+[[1,2,3],[4,5,6],[7,8,9],
+[1,4,7],[2,5,8],[3,6,9],
+[1,5,9],[3,5,7]]
+
+Turn conditions are:
+
+continue = True
+step = 0
+X = []
+O = []
+choice = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+def print_board(board_dictionary):
+    print(f"| {board_dictionary['1']} | {board_dictionary['2']} | {board_dictionary['3']} |\n
+            | {board_dictionary['4']} | {board_dictionary['5']} | {board_dictionary['6']} |\n
+            | {board_dictionary['7']} | {board_dictionary['8']} | {board_dictionary['9']} |")
+
+
+while continue:
+clear screen
+print_board(board_dictionary)
+step += 1
+Step 1 Turn 1
+
+if step % 2 != 0:
+    while True:
+        user_input = input (f"Player2's turn, choose a number among {choice}: ")
+        if user_input in choice:
+            break
+        else:
+            print("Invalid input. Please choose from the available options.")
+    O.append(user_input)
+else:
+    while True:
+        user_input = input (f"Player1's turn, choose a number among {choice}: ")
+        if user_input in choice:
+            break
+        else:
+            print("Invalid input. Please choose from the available options.")
+    X.append(user_input)
+choice.remove(user_input)
+
+X = [5]
+                board dictionary['5'] = 'X'
+| 1 | 2 | 3 |   {'1':'1', '2':'2', '3':'3',
+| 4 | X | 6 |    '4':'4', '5':'X', '6':'6',
+| 7 | 8 | 9 |    '7':'7', '8':'8', '9':'9'}
+
+if step in [5, 7, 9]:
+    check_win(X, player)
+if step in [6, 8]:
+    check_win(O, player)
+
+Step 2 Turn 1
+choice = [1, 2, 3, 4, 6, 7, 8, 9]
+O = [1]
+clear screen
+                board_dictionary['1'] = 'O'
+| O | 2 | 3 |   {'1':'O', '2':'2', '3':'3',
+| 4 | X | 6 |    '4':'4', '5':'X', '6':'6',
+| 7 | 8 | 9 |    '7':'7', '8':'8', '9':'9'}
+
+Step 3 Turn 2
+choice = [2, 3, 4, 6, 7, 8, 9]
+X = [5, 3]
+clear screen
+| O | 2 | X |
+| 4 | X | 6 |
+| 7 | 8 | 9 |
+
+Step 4 Turn 2
+choice = [2, 4, 6, 7, 8, 9]
+O = [1, 7]
+clear screen
+| O | 2 | X |
+| 4 | X | 6 |
+| O | 8 | 9 |
+
+Step 5 Turn 3
+choice = [2, 4, 6, 8, 9]
+X = [5, 3, 8]
+clear screen
+| O | 2 | X |
+| 4 | X | 6 |
+| O | X | 9 |
+
+Check win condition for X
+
+def check_win(picked_list, current_player)
+    win = False
+    for w in win_list:
+        if w[0] in picked_list and w[1] in picked_list and w[2] in picked_list:
+            check_win = True
+            win = win or check_win
+    if win:
+        return f"{current_player} win!", continue=False
+    return "", continue=True
+
